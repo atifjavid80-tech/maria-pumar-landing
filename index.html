@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maria Pumar | Thrift Store – Quality Clothes, Tech & Home Goods for Less</title>
-  <meta name="description" content="Maria Pumar thrift store: inspected clothing, refurbished phones, kids & home essentials at everyday low prices. Join our iPhone 13 raffle and visit our Grand Opening!" />
+  <title>Maria Pumar | Thrift Store – Segunda Vida, Moda Circular y Tesoros Vintage</title>
+  <meta name="description" content="Maria Pumar: ropa revisada, celulares reacondicionados y artículos para el hogar a precios accesibles en Bogotá. ¡Gran inauguración y rifa de iPhone 13!" />
   <style>
     :root {
-      --cream: #fbf8f1;
-      --cream-dark: #f1eadc;
-      --red: #8f2d24;
-      --red-dark: #6e1f18;
-      --green: #2f5233;
-      --green-light: #e6efe6;
-      --text: #222222;
-      --muted: #555555;
+      /* Palette extracted from storefront balloon arch & brick facade */
+      --cream: #fdfaf5;
+      --blush: #f5e6e8;
+      --rose-light: #e8c7cc;
+      --rose: #b56b75;
+      --copper: #c4846c;
+      --burgundy: #8f2d3f;
+      --burgundy-dark: #6f1f2f;
+      --plum: #6d2d59;
+      --plum-dark: #4f1e40;
+      --silver: #d9d9d9;
+      --silver-soft: #f0eef0;
+      --text: #2c2226;
+      --muted: #63535a;
       --white: #ffffff;
-      --border: #d8cfc0;
-      --radius: 10px;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      --border: #e2d5d8;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(109, 45, 89, 0.10);
+      --whatsapp: #25D366;
     }
 
     * {
@@ -35,92 +42,108 @@
       font-family: Georgia, "Times New Roman", serif;
       background-color: var(--cream);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 76px; /* space for mobile sticky bar */
+      line-height: 1.55;
+      text-align: center;
+      padding-bottom: 80px;
     }
 
-    .sans {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1050px;
       margin: 0 auto;
       padding: 0 16px;
     }
 
-    /* --- Sticky Top Alert --- */
+    /* Top Announcement Bar */
     .top-bar {
-      background-color: var(--green);
+      background: linear-gradient(90deg, var(--plum), var(--burgundy));
       color: var(--white);
       text-align: center;
       font-size: 0.85rem;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       font-weight: 600;
+      letter-spacing: 0.2px;
     }
 
-    /* --- Header --- */
+    /* Header */
     header {
       background-color: var(--cream);
       border-bottom: 2px solid var(--border);
-      padding: 14px 0;
+      padding: 16px 0 18px;
+      position: relative;
     }
 
-    .header-inner {
+    .lang-switch {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    .brand-sign {
-      background: #fffdf8;
-      border: 2px solid var(--green);
-      border-radius: 6px;
-      padding: 8px 16px;
-      text-align: center;
-      box-shadow: 2px 2px 0 var(--border);
-    }
-
-    .brand-sign h1 {
-      color: var(--red);
-      font-size: 1.6rem;
-      letter-spacing: 0.5px;
-      line-height: 1.1;
-    }
-
-    .brand-sign span {
-      display: block;
-      color: var(--green);
-      font-size: 0.65rem;
-      letter-spacing: 0.8px;
-      font-family: Arial, sans-serif;
+    .lang-btn {
+      border: 1.5px solid var(--plum);
+      background: var(--white);
+      color: var(--plum);
       font-weight: 700;
-      margin-top: 2px;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .header-cta {
-      display: none;
-      gap: 8px;
+    .lang-btn.active,
+    .lang-btn:hover {
+      background: var(--plum);
+      color: var(--white);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo {
+      width: 84%;
+      max-width: 310px;
+      height: auto;
+      border-radius: 10px;
+      border: 3px solid var(--rose-light);
+      box-shadow: 0 6px 18px rgba(109, 45, 89, 0.16);
+      margin: 0 auto;
     }
 
     @media (min-width: 768px) {
-      .header-cta {
-        display: flex;
+      .brand-logo {
+        max-width: 380px;
       }
     }
 
-    /* --- Buttons --- */
+    .header-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
-      border-radius: 8px;
+      padding: 13px 20px;
+      border-radius: 9px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       font-weight: 700;
       font-size: 0.95rem;
@@ -136,7 +159,7 @@
     }
 
     .btn-whatsapp {
-      background-color: #25D366;
+      background-color: var(--whatsapp);
       color: #073b1d;
     }
 
@@ -145,63 +168,50 @@
     }
 
     .btn-directions {
-      background-color: var(--red);
+      background-color: var(--burgundy);
       color: var(--white);
     }
 
     .btn-directions:hover {
-      background-color: var(--red-dark);
+      background-color: var(--burgundy-dark);
     }
 
-    .btn-green {
-      background-color: var(--green);
+    .btn-plum {
+      background-color: var(--plum);
       color: var(--white);
     }
 
-    .btn-outline {
-      background-color: transparent;
-      border-color: var(--red);
-      color: var(--red);
+    .btn-plum:hover {
+      background-color: var(--plum-dark);
     }
 
-    /* --- Hero --- */
+    /* Hero */
     .hero {
-      background: linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
-      padding: 28px 0 32px;
+      background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+      padding: 32px 0 36px;
       border-bottom: 2px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (min-width: 820px) {
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
     }
 
     .badge {
       display: inline-block;
-      background-color: var(--green-light);
-      color: var(--green);
-      border: 1px solid var(--green);
+      background-color: var(--white);
+      color: var(--plum);
+      border: 1.5px solid var(--rose);
       font-family: Arial, sans-serif;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 5px 10px;
+      font-size: 0.78rem;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
     }
 
     .hero h2 {
       font-size: 2rem;
-      line-height: 1.15;
-      color: var(--red-dark);
-      margin-bottom: 12px;
+      line-height: 1.18;
+      color: var(--burgundy-dark);
+      margin: 0 auto 14px;
+      max-width: 760px;
     }
 
     @media (min-width: 768px) {
@@ -212,15 +222,18 @@
 
     .hero p.sub {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin: 0 auto 22px;
+      max-width: 700px;
     }
 
     .hero-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
       margin-bottom: 18px;
     }
 
@@ -233,190 +246,130 @@
 
     .hero-note {
       font-family: Arial, sans-serif;
-      font-size: 0.85rem;
-      color: var(--green);
+      font-size: 0.9rem;
+      color: var(--plum);
       font-weight: 700;
+      margin-bottom: 24px;
     }
 
+    /* Store Photo Card */
     .hero-visual {
+      max-width: 720px;
+      margin: 0 auto;
       background-color: var(--white);
-      border: 2px solid var(--border);
+      border: 3px solid var(--rose-light);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 10px;
       box-shadow: var(--shadow);
     }
 
-    .visual-placeholder {
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 auto;
+    }
+
+    .visual-fallback {
+      display: none;
       background: repeating-linear-gradient(
         45deg,
-        #efe8da,
-        #efe8da 12px,
-        #e5dcc9 12px,
-        #e5dcc9 24px
+        var(--blush),
+        var(--blush) 12px,
+        var(--silver-soft) 12px,
+        var(--silver-soft) 24px
       );
-      border: 2px dashed var(--green);
+      border: 2px dashed var(--plum);
       border-radius: 8px;
-      min-height: 220px;
-      display: flex;
-      flex-direction: column;
+      min-height: 230px;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      flex-direction: column;
       padding: 20px;
       font-family: Arial, sans-serif;
-      color: var(--green);
+      color: var(--plum);
       font-weight: 700;
     }
 
-    .visual-placeholder small {
-      display: block;
-      font-weight: 400;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* --- Raffle / Grand Opening Callout --- */
+    /* Grand Opening + Raffle Strip */
     .event-strip {
-      background-color: var(--red);
+      background: linear-gradient(135deg, var(--burgundy), var(--plum));
       color: var(--white);
-      padding: 20px 0;
+      padding: 28px 0;
     }
 
     .event-box {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 14px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    @media (min-width: 768px) {
-      .event-box {
-        grid-template-columns: 1.5fr 1fr;
-      }
     }
 
     .event-box h3 {
       font-family: Georgia, serif;
-      font-size: 1.45rem;
-      margin-bottom: 6px;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      color: #fff7f2;
     }
 
     .event-box ul {
       list-style: none;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      margin: 0 auto 10px;
+      max-width: 720px;
     }
 
     .event-box li {
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .event-box li::before {
       content: "★ ";
-      color: #ffd166;
+      color: #f3c6a5;
     }
 
     .event-cta-wrap {
-      text-align: left;
+      text-align: center;
     }
 
-    @media (min-width: 768px) {
-      .event-cta-wrap {
-        text-align: right;
-      }
+    .btn-event {
+      background-color: var(--white);
+      color: var(--burgundy-dark);
+      border-color: var(--rose-light);
     }
 
-    /* --- Sections --- */
+    /* Sections */
     section {
-      padding: 34px 0;
+      padding: 38px 0;
     }
 
     .section-title {
-      font-size: 1.6rem;
-      color: var(--red-dark);
-      margin-bottom: 6px;
+      font-size: 1.75rem;
+      color: var(--burgundy-dark);
+      margin-bottom: 8px;
+      text-align: center;
     }
 
     .section-sub {
       font-family: Arial, sans-serif;
       color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin: 0 auto 24px;
+      max-width: 680px;
+      text-align: center;
     }
 
-    /* --- Departments Grid --- */
-    .dept-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-    }
-
-    .dept-card {
-      background-color: var(--white);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 14px;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      transition: border-color 0.2s;
-    }
-
-    .dept-card:hover {
-      border-color: var(--red);
-    }
-
-    .dept-card h3 {
-      font-size: 1.1rem;
-      color: var(--green);
-      margin-bottom: 6px;
-    }
-
-    .dept-card p {
-      font-family: Arial, sans-serif;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .price-tag {
-      display: inline-block;
-      background-color: var(--cream-dark);
-      color: var(--red-dark);
-      font-family: Arial, sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 8px;
-      border-radius: 6px;
-      align-self: flex-start;
-    }
-
-    /* --- Fresh Arrivals Banner --- */
-    .fresh-bar {
-      margin-top: 18px;
-      background-color: var(--green-light);
-      border: 1px solid var(--green);
-      color: var(--green);
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      font-family: Arial, sans-serif;
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* --- Why Us --- */
+    /* Why Us */
     .why-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     @media (min-width: 700px) {
@@ -427,61 +380,61 @@
 
     .why-card {
       background-color: var(--white);
-      border-left: 5px solid var(--red);
-      border-radius: 6px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border-top: 5px solid var(--rose);
+      border-radius: 10px;
+      padding: 20px 16px;
+      box-shadow: 0 3px 10px rgba(109, 45, 89, 0.06);
       font-family: Arial, sans-serif;
+      text-align: center;
     }
 
     .why-card h3 {
       font-family: Georgia, serif;
-      color: var(--red-dark);
-      font-size: 1.1rem;
-      margin-bottom: 6px;
+      color: var(--plum);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
     }
 
     .why-card p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    /* --- Deals & Social --- */
+    /* Deals & Social */
     .deals-wrap {
       background-color: var(--white);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 24px 18px;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 768px) {
-      .deals-wrap {
-        grid-template-columns: 1.1fr 0.9fr;
-        align-items: center;
-      }
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
     }
 
     .deal-box {
-      background-color: var(--cream);
-      border: 2px dashed var(--red);
-      border-radius: 8px;
-      padding: 16px;
+      background-color: var(--blush);
+      border: 2px dashed var(--burgundy);
+      border-radius: 10px;
+      padding: 18px;
       font-family: Arial, sans-serif;
+      width: 100%;
+      text-align: center;
     }
 
     .deal-box h3 {
       font-family: Georgia, serif;
-      color: var(--red);
-      font-size: 1.3rem;
-      margin-bottom: 6px;
+      color: var(--burgundy-dark);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
     }
 
     .deal-box p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--text);
       margin-bottom: 8px;
     }
@@ -489,7 +442,9 @@
     .social-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      width: 100%;
+      max-width: 480px;
       font-family: Arial, sans-serif;
     }
 
@@ -497,30 +452,33 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 8px;
+      padding: 12px 16px;
+      border-radius: 9px;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
+      font-size: 0.94rem;
+      border: 1.5px solid var(--rose-light);
       background-color: var(--cream);
       color: var(--text);
     }
 
     .social-btn strong {
-      color: var(--red-dark);
+      color: var(--burgundy);
     }
 
-    /* --- Store Info & Map --- */
+    /* Visit Us */
     .visit-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     @media (min-width: 768px) {
       .visit-grid {
         grid-template-columns: 1fr 1fr;
+        align-items: stretch;
       }
     }
 
@@ -528,72 +486,96 @@
       background-color: var(--white);
       border: 2px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px 18px;
       font-family: Arial, sans-serif;
-      font-size: 0.93rem;
+      font-size: 0.95rem;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(109, 45, 89, 0.05);
     }
 
     .info-card h3 {
       font-family: Georgia, serif;
-      color: var(--green);
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      color: var(--plum);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
     }
 
     .info-card p {
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
-    .map-placeholder {
-      background-color: var(--cream-dark);
-      border: 2px dashed var(--green);
+    .info-card a {
+      color: var(--burgundy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .map-card {
+      background-color: var(--blush);
+      border: 2px solid var(--rose-light);
       border-radius: var(--radius);
-      min-height: 230px;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
       font-family: Arial, sans-serif;
-      color: var(--green);
-      font-weight: 700;
+      gap: 12px;
     }
 
-    /* --- Footer --- */
+    .map-card h4 {
+      font-family: Georgia, serif;
+      color: var(--burgundy-dark);
+      font-size: 1.15rem;
+    }
+
+    .map-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
     footer {
-      background-color: var(--green);
+      background: linear-gradient(90deg, var(--plum-dark), var(--burgundy-dark));
       color: var(--white);
-      padding: 24px 0;
+      padding: 26px 0;
       font-family: Arial, sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       text-align: center;
     }
 
     footer p {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     footer a {
-      color: #ffd166;
+      color: #f7d4c4;
       text-decoration: none;
       font-weight: 700;
     }
 
-    /* --- Mobile Sticky Bottom CTA --- */
+    /* Mobile Sticky Bottom CTA */
     .mobile-sticky {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background-color: var(--white);
-      border-top: 2px solid var(--border);
+      border-top: 2px solid var(--rose-light);
       padding: 10px 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       z-index: 999;
-      box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 -3px 12px rgba(109, 45, 89, 0.15);
     }
 
     @media (min-width: 768px) {
@@ -609,23 +591,34 @@
 <body>
 
   <!-- Top Announcement Bar -->
-  <div class="top-bar">
-    GRAND OPENING THIS MONTH • Free iPhone 13 Raffle Ticket With Every Store Visit • First 10 People Get Clothing Prizes!
+  <div class="top-bar" data-i18n="topBar">
+    GRAN INAUGURACIÓN ESTE MES • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!
   </div>
 
   <!-- Header -->
   <header>
-    <div class="container header-inner">
-      <div class="brand-sign">
-        <h1>Maria Pumar</h1>
-        <span>SEGUNDA VIDA • MODA CIRCULAR • TESOROS VINTAGE</span>
+    <div class="container">
+      <!-- Language Switch -->
+      <div class="lang-switch">
+        <button type="button" class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES - Español</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN - English</button>
       </div>
+
+      <!-- Large Centered Logo -->
+      <div class="logo-wrap">
+        <img
+          src="https://raw.githubusercontent.com/atifjavid80-tech/maria-pumar-landing/refs/heads/main/LOGO.jpg"
+          alt="Maria Pumar Logo"
+          class="brand-logo"
+        />
+      </div>
+
       <div class="header-cta">
-        <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20do%20you%20have%20this%20item%20in%20stock%3F" class="btn btn-whatsapp" target="_blank" rel="noopener">
-          Chat on WhatsApp
+        <a href="https://wa.me/573107630665?text=Hola%20Maria%20Pumar%2C%20quiero%20consultar%20disponibilidad" class="btn btn-whatsapp" target="_blank" rel="noopener" data-i18n="headerWhatsApp">
+          Chatear por WhatsApp
         </a>
-        <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
-          Get Directions
+        <a href="https://maps.apple/p/dnFs2ZScqKr1x2" class="btn btn-directions" target="_blank" rel="noopener" data-i18n="headerDirections">
+          Cómo llegar a la tienda
         </a>
       </div>
     </div>
@@ -633,138 +626,83 @@
 
   <!-- 1. Above the Fold / Hero -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">EVERYDAY LOW PRICES • LOCAL THRIFT STORE</span>
-        <h2>Quality Clothes, Electronics & Home Goods for Less</h2>
-        <p class="sub">
-          Clean, inspected clothing, refurbished phones, and household essentials—new items hit the floor daily. No coupons needed, just real savings for you and your family.
-        </p>
-        <div class="hero-actions">
-          <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20I%20want%20to%20check%20an%20item%20or%20hold%20it%20for%20pickup" class="btn btn-whatsapp" target="_blank" rel="noopener">
-            Chat on WhatsApp to Check Stock
-          </a>
-          <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
-            Get Directions to Store
-          </a>
-        </div>
-        <p class="hero-note">
-          Open Daily • Cash, Card & Digital Wallet Accepted • Walk-ins Welcome
-        </p>
+    <div class="container">
+      <span class="badge" data-i18n="badge">PRECIOS BAJOS TODOS LOS DÍAS • TIENDA LOCAL</span>
+      <h2 data-i18n="heroTitle">Ropa de Calidad, Electrónicos y Artículos para el Hogar a Bajo Precio</h2>
+      <p class="sub" data-i18n="heroSub">
+        Ropa limpia y revisada, celulares reacondicionados y esenciales para el hogar—nuevos artículos llegan todos los días. Sin cupones, solo ahorros reales para ti y tu familia.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/573107630665?text=Hola%20Maria%20Pumar%2C%20quiero%20consultar%20stock%20o%20apartar%20un%20art%C3%ADculo" class="btn btn-whatsapp" target="_blank" rel="noopener" data-i18n="heroWhatsApp">
+          Chatear por WhatsApp para consultar stock
+        </a>
+        <a href="https://maps.apple/p/dnFs2ZScqKr1x2" class="btn btn-directions" target="_blank" rel="noopener" data-i18n="heroDirections">
+          Cómo llegar a la tienda
+        </a>
       </div>
 
+      <p class="hero-note" data-i18n="paymentNote">
+        Abierto todos los días • Aceptamos: Cash, Aqui Ap, PayPal • Entrada libre
+      </p>
+
+      <!-- Real Store Photo -->
       <div class="hero-visual">
-        <!-- Replace this placeholder with a real photo of clean racks/displays -->
-        <div class="visual-placeholder">
-          📸 Real Store Photo Here
-          <small>Bright, organized racks, clean shoes & tested electronics — no luxury stock photos</small>
+        <img
+          id="storePhoto"
+          src="STORE.jpg"
+          alt="Maria Pumar Storefront"
+          onerror="this.style.display='none'; document.getElementById('storeFallback').style.display='flex';"
+        />
+        <div id="storeFallback" class="visual-fallback">
+          <span>📸 Maria Pumar Storefront</span>
+          <small style="font-weight:400;margin-top:6px;">Sube la foto real como STORE.jpg en el repositorio</small>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Grand Opening + iPhone 13 Raffle Strip (Client's new plan) -->
+  <!-- Grand Opening + iPhone 13 Raffle Strip -->
   <div class="event-strip">
     <div class="container event-box">
       <div>
-        <h3>Grand Opening Celebration & iPhone 13 Raffle!</h3>
+        <h3 data-i18n="eventTitle">¡Gran Inauguración y Rifa de iPhone 13!</h3>
         <ul>
-          <li>Every customer in the store gets a free <strong>iPhone 13 raffle ticket</strong> — drawing mid-January.</li>
-          <li>Grand Opening includes a <strong>nice food & drink bar</strong>.</li>
-          <li>Prizes for the <strong>first 10 people through the door</strong> (clothing)!</li>
+          <li data-i18n="eventLi1">Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.</li>
+          <li data-i18n="eventLi2">La Gran Inauguración incluye una barra de comida y bebidas.</li>
+          <li data-i18n="eventLi3">¡Premios de ropa para las primeras 10 personas en entrar!</li>
         </ul>
       </div>
       <div class="event-cta-wrap">
-        <a href="https://wa.me/10000000000?text=Hi%2C%20tell%20me%20more%20about%20the%20Grand%20Opening%20and%20iPhone%2013%20raffle" class="btn btn-green" target="_blank" rel="noopener" style="background:#fff;color:#6e1f18;">
-          Ask About Grand Opening
+        <a href="https://wa.me/573107630665?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Gran%20Inauguraci%C3%B3n%20y%20la%20rifa%20del%20iPhone%2013" class="btn btn-event" target="_blank" rel="noopener" data-i18n="eventCta">
+          Preguntar por la Gran Inauguración
         </a>
       </div>
     </div>
   </div>
 
-  <!-- 2. Shop by Department -->
-  <section id="departments">
-    <div class="container">
-      <h2 class="section-title">Shop by Department</h2>
-      <p class="section-sub">Tap-friendly categories with clear starting prices—know what fits your budget before you walk in.</p>
-
-      <div class="dept-grid">
-        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20men%27s%20and%20women%27s%20clothing%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Men's & Women's Wear</h3>
-            <p>Clean shirts, jeans, jackets, dresses & shoes.</p>
-          </div>
-          <span class="price-tag">From $2</span>
-        </a>
-
-        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20refurbished%20phones%20and%20tech%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Refurbished Phones & Tech</h3>
-            <p>Tested phones, chargers, speakers & accessories.</p>
-          </div>
-          <span class="price-tag">From $15</span>
-        </a>
-
-        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20kids%20and%20family%20items%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Kids & Family</h3>
-            <p>Children's clothes, shoes, toys & baby basics.</p>
-          </div>
-          <span class="price-tag">From $1</span>
-        </a>
-
-        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20home%20and%20kitchen%20items%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Home & Kitchen</h3>
-            <p>Cookware, dishes, bedding, decor & small appliances.</p>
-          </div>
-          <span class="price-tag">From $3</span>
-        </a>
-
-        <a href="https://wa.me/10000000000?text=Hi%2C%20do%20you%20have%20vintage%20treasures%20today%3F" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Vintage Treasures</h3>
-            <p>Unique second-life finds & circular fashion picks.</p>
-          </div>
-          <span class="price-tag">From $5</span>
-        </a>
-
-        <a href="https://wa.me/10000000000?text=Hi%2C%20I%20want%20to%20check%20today%27s%20new%20arrivals" class="dept-card" target="_blank" rel="noopener">
-          <div>
-            <h3>Daily New Arrivals</h3>
-            <p>Fresh donations & sorted stock added daily.</p>
-          </div>
-          <span class="price-tag">Budget Deals</span>
-        </a>
-      </div>
-
-      <div class="fresh-bar">
-        <span>🔥 Fresh Stock Alert: New items added every Tuesday & Friday — plus daily social updates!</span>
-        <a href="https://instagram.com/" target="_blank" rel="noopener" style="color:var(--green);">See Today's Posts →</a>
-      </div>
-    </div>
-  </section>
+  <!-- (Departments section removed per client request) -->
 
   <!-- 3. Why Shop With Us -->
-  <section style="background-color: var(--cream-dark);">
+  <section style="background-color: var(--blush);">
     <div class="container">
-      <h2 class="section-title">Why Shop With Us</h2>
-      <p class="section-sub">Practical value for neighbors—no gimmicks, no waiting for seasonal sales.</p>
+      <h2 class="section-title" data-i18n="whyTitle">¿Por qué comprar con nosotros?</h2>
+      <p class="section-sub" data-i18n="whySub">Valor práctico para nuestros vecinos—sin trucos ni esperas de rebajas de temporada.</p>
 
       <div class="why-grid">
         <div class="why-card">
-          <h3>Inspected & Clean</h3>
-          <p>Clothing is washed and sorted before hitting the floor. Electronics are tested before sale—ask in-store about our basic return window.</p>
+          <h3 data-i18n="why1Title">Revisado y Limpio</h3>
+          <p data-i18n="why1Desc">La ropa se lava y clasifica antes de salir a la venta. Los electrónicos se prueban antes de vender—pregunta en tienda por nuestra garantía/ventana de cambio básica.</p>
         </div>
 
         <div class="why-card">
-          <h3>Real Everyday Savings</h3>
-          <p>Affordable prices every day without needing coupons or luxury markups. Keep more money in your pocket for essentials.</p>
+          <h3 data-i18n="why2Title">Ahorros Reales Todos los Días</h3>
+          <p data-i18n="why2Desc">Precios accesibles todos los días sin cupones ni sobreprecios. Mantén más dinero en tu bolsillo para lo esencial.</p>
         </div>
 
         <div class="why-card">
-          <h3>Community & Second Life</h3>
-          <p>Buying second-hand keeps good items in local homes, supports neighbors, and gives quality clothes and gear a useful second life.</p>
+          <h3 data-i18n="why3Title">Comunidad y Segunda Vida</h3>
+          <p data-i18n="why3Desc">Comprar de segunda mano mantiene buenos artículos en hogares locales, apoya a los vecinos y da una segunda vida útil a ropa y productos de calidad.</p>
         </div>
       </div>
     </div>
@@ -773,31 +711,31 @@
   <!-- 4. Deal of the Week + Social Links -->
   <section id="deals">
     <div class="container">
-      <h2 class="section-title">This Week's Deals & Daily Updates</h2>
-      <p class="section-sub">Rotating tag discounts and bundle deals—check our social pages for daily arrivals before they sell out.</p>
+      <h2 class="section-title" data-i18n="dealsTitle">Ofertas de la Semana y Novedades Diarias</h2>
+      <p class="section-sub" data-i18n="dealsSub">Descuentos rotativos por color de etiqueta y combos—mira nuestras redes para ver lo que llega cada día antes de que se agote.</p>
 
       <div class="deals-wrap">
         <div class="deal-box">
-          <h3>50% Off Blue Tags This Week</h3>
-          <p>Look for the <strong>Blue Tag</strong> items across clothing racks for half-price savings.</p>
-          <p><strong>Bundle Deal:</strong> 3 T-Shirts for $5 — mix and match from selected racks.</p>
-          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;">
-            *In-store visit required. Mention our website or WhatsApp to confirm the current week's tag color.
+          <h3 data-i18n="dealBoxTitle">50% de Descuento en Etiquetas Azules Esta Semana</h3>
+          <p data-i18n="dealBoxP1">Busca los artículos con <strong>Etiqueta Azul</strong> en los percheros para ahorrar la mitad.</p>
+          <p data-i18n="dealBoxP2"><strong>Combo:</strong> 3 Camisetas por $5 — combina de los percheros seleccionados.</p>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;" data-i18n="dealBoxNote">
+            *Compra en tienda. Escríbenos por WhatsApp o visita la tienda para confirmar el color de etiqueta de esta semana.
           </p>
         </div>
 
         <div class="social-links">
-          <a href="https://wa.me/10000000000" class="social-btn" target="_blank" rel="noopener">
-            <span>💬 WhatsApp Stock & Holds</span>
-            <strong>Message Us</strong>
+          <a href="https://wa.me/573107630665" class="social-btn" target="_blank" rel="noopener">
+            <span data-i18n="socialWa">💬 WhatsApp Stock y Apartados</span>
+            <strong data-i18n="socialWaBtn">Escribir</strong>
           </a>
           <a href="https://instagram.com/" class="social-btn" target="_blank" rel="noopener">
-            <span>📸 Instagram Daily Finds</span>
-            <strong>Follow</strong>
+            <span data-i18n="socialIg">📸 Instagram Novedades Diarias</span>
+            <strong data-i18n="socialIgBtn">Seguir</strong>
           </a>
           <a href="https://tiktok.com/" class="social-btn" target="_blank" rel="noopener">
-            <span>🎵 TikTok Store Tours & Deals</span>
-            <strong>Watch</strong>
+            <span data-i18n="socialTk">🎵 TikTok Recorridos y Ofertas</span>
+            <strong data-i18n="socialTkBtn">Ver</strong>
           </a>
         </div>
       </div>
@@ -805,34 +743,37 @@
   </section>
 
   <!-- 5. Store Info, Map & Hours -->
-  <section id="visit" style="background-color: var(--cream-dark);">
+  <section id="visit" style="background-color: var(--blush);">
     <div class="container">
-      <h2 class="section-title">Visit Us Today</h2>
-      <p class="section-sub">Easy local access, clear hours, and straight answers before you arrive.</p>
+      <h2 class="section-title" data-i18n="visitTitle">Visítanos Hoy</h2>
+      <p class="section-sub" data-i18n="visitSub">Fácil acceso local, horarios claros y respuesta rápida antes de venir.</p>
 
       <div class="visit-grid">
         <div class="info-card">
-          <h3>Store Details</h3>
-          <p><strong>Address:</strong> [Add Exact Street Address], [Neighborhood/City]</p>
-          <p><strong>Nearby Landmarks / Transit:</strong> [Add Bus Stop / Metro / Parking Info]</p>
-          <p><strong>Opening Hours:</strong><br>
-            Monday – Saturday: 9:00 AM – 7:00 PM<br>
-            Sunday: 10:00 AM – 5:00 PM
+          <h3 data-i18n="infoTitle">Datos de la Tienda</h3>
+          <p><strong data-i18n="labelAddress">Dirección:</strong> Carrera 114 139-16, Bogotá - Puerta del Sol</p>
+          <p><strong data-i18n="labelHours">Horario:</strong><br>
+            <span data-i18n="hoursText">Lunes – Sábado: 9:00 AM – 7:00 PM<br>Domingo: 10:00 AM – 5:00 PM</span>
           </p>
-          <p><strong>Payment Methods:</strong> Cash, Debit/Credit Cards, Digital Wallets / Transfers</p>
-          <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/10000000000" target="_blank" rel="noopener">+1 000 000 0000</a></p>
-          <div style="margin-top:14px;">
-            <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener" style="width:100%;">
-              Open in Google Maps
+          <p><strong data-i18n="labelPayments">Métodos de pago:</strong> <span data-i18n="paymentsText">Cash, Aqui Ap, PayPal</span></p>
+          <p><strong data-i18n="labelWhatsApp">WhatsApp:</strong> <a href="https://wa.me/573107630665" target="_blank" rel="noopener">+57 310 763 0665</a></p>
+
+          <div class="map-actions">
+            <a href="https://maps.apple/p/dnFs2ZScqKr1x2" class="btn btn-plum" target="_blank" rel="noopener" data-i18n="btnAppleMaps">
+              Abrir en Apple Maps
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Carrera+114+139-16,+Bogota" class="btn btn-directions" target="_blank" rel="noopener" data-i18n="btnGoogleMaps">
+              Abrir en Google Maps
             </a>
           </div>
         </div>
 
-        <div class="map-placeholder">
-          🗺️ Embedded Google Map Here
-          <small style="font-weight:400;color:var(--muted);margin-top:6px;">
-            Replace with Google Maps &lt;iframe&gt; for your exact store location
-          </small>
+        <div class="map-card">
+          <h4 data-i18n="mapCardTitle">Ubicación: Carrera 114 139-16</h4>
+          <p data-i18n="mapCardSub">Bogotá - Puerta del Sol</p>
+          <a href="https://maps.apple/p/dnFs2ZScqKr1x2" class="btn btn-plum" target="_blank" rel="noopener" data-i18n="mapCardBtn">
+            Ver Ruta en el Mapa
+          </a>
         </div>
       </div>
     </div>
@@ -842,24 +783,154 @@
   <footer>
     <div class="container">
       <p><strong>Maria Pumar</strong> — Segunda Vida • Moda Circular • Tesoros Vintage</p>
-      <p>Quality thrift finds for our neighborhood. Grand Opening: Food & Drink Bar, iPhone 13 Raffle, Prizes for first 10 people!</p>
+      <p data-i18n="footerNote">Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!</p>
       <p>
-        <a href="https://wa.me/10000000000" target="_blank" rel="noopener">WhatsApp</a> •
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> •
-        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://wa.me/573107630665" target="_blank" rel="noopener">WhatsApp: +57 310 763 0665</a> •
+        <a href="https://maps.apple/p/dnFs2ZScqKr1x2" target="_blank" rel="noopener" data-i18n="footerMap">Ubicación</a>
       </p>
     </div>
   </footer>
 
   <!-- Mobile Sticky Bottom CTA -->
   <div class="mobile-sticky">
-    <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20do%20you%20have%20this%20in%20stock%3F" class="btn btn-whatsapp" target="_blank" rel="noopener">
+    <a href="https://wa.me/573107630665?text=Hola%20Maria%20Pumar%2C%20quiero%20consultar%20stock" class="btn btn-whatsapp" target="_blank" rel="noopener" data-i18n="stickyWhatsApp">
       WhatsApp
     </a>
-    <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
-      Directions
+    <a href="https://maps.apple/p/dnFs2ZScqKr1x2" class="btn btn-directions" target="_blank" rel="noopener" data-i18n="stickyDirections">
+      Direcciones
     </a>
   </div>
+
+  <script>
+    const translations = {
+      es: {
+        topBar: "GRAN INAUGURACIÓN ESTE MES • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!",
+        headerWhatsApp: "Chatear por WhatsApp",
+        headerDirections: "Cómo llegar a la tienda",
+        badge: "PRECIOS BAJOS TODOS LOS DÍAS • TIENDA LOCAL",
+        heroTitle: "Ropa de Calidad, Electrónicos y Artículos para el Hogar a Bajo Precio",
+        heroSub: "Ropa limpia y revisada, celulares reacondicionados y esenciales para el hogar—nuevos artículos llegan todos los días. Sin cupones, solo ahorros reales para ti y tu familia.",
+        heroWhatsApp: "Chatear por WhatsApp para consultar stock",
+        heroDirections: "Cómo llegar a la tienda",
+        paymentNote: "Abierto todos los días • Aceptamos: Cash, Aqui Ap, PayPal • Entrada libre",
+        eventTitle: "¡Gran Inauguración y Rifa de iPhone 13!",
+        eventLi1: "Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.",
+        eventLi2: "La Gran Inauguración incluye una barra de comida y bebidas.",
+        eventLi3: "¡Premios de ropa para las primeras 10 personas en entrar!",
+        eventCta: "Preguntar por la Gran Inauguración",
+        whyTitle: "¿Por qué comprar con nosotros?",
+        whySub: "Valor práctico para nuestros vecinos—sin trucos ni esperas de rebajas de temporada.",
+        why1Title: "Revisado y Limpio",
+        why1Desc: "La ropa se lava y clasifica antes de salir a la venta. Los electrónicos se prueban antes de vender—pregunta en tienda por nuestra garantía/ventana de cambio básica.",
+        why2Title: "Ahorros Reales Todos los Días",
+        why2Desc: "Precios accesibles todos los días sin cupones ni sobreprecios. Mantén más dinero en tu bolsillo para lo esencial.",
+        why3Title: "Comunidad y Segunda Vida",
+        why3Desc: "Comprar de segunda mano mantiene buenos artículos en hogares locales, apoya a los vecinos y da una segunda vida útil a ropa y productos de calidad.",
+        dealsTitle: "Ofertas de la Semana y Novedades Diarias",
+        dealsSub: "Descuentos rotativos por color de etiqueta y combos—mira nuestras redes para ver lo que llega cada día antes de que se agote.",
+        dealBoxTitle: "50% de Descuento en Etiquetas Azules Esta Semana",
+        dealBoxP1: "Busca los artículos con <strong>Etiqueta Azul</strong> en los percheros para ahorrar la mitad.",
+        dealBoxP2: "<strong>Combo:</strong> 3 Camisetas por $5 — combina de los percheros seleccionados.",
+        dealBoxNote: "*Compra en tienda. Escríbenos por WhatsApp o visita la tienda para confirmar el color de etiqueta de esta semana.",
+        socialWa: "💬 WhatsApp Stock y Apartados",
+        socialWaBtn: "Escribir",
+        socialIg: "📸 Instagram Novedades Diarias",
+        socialIgBtn: "Seguir",
+        socialTk: "🎵 TikTok Recorridos y Ofertas",
+        socialTkBtn: "Ver",
+        visitTitle: "Visítanos Hoy",
+        visitSub: "Fácil acceso local, horarios claros y respuesta rápida antes de venir.",
+        infoTitle: "Datos de la Tienda",
+        labelAddress: "Dirección:",
+        labelHours: "Horario:",
+        hoursText: "Lunes – Sábado: 9:00 AM – 7:00 PM<br>Domingo: 10:00 AM – 5:00 PM",
+        labelPayments: "Métodos de pago:",
+        paymentsText: "Cash, Aqui Ap, PayPal",
+        labelWhatsApp: "WhatsApp:",
+        btnAppleMaps: "Abrir en Apple Maps",
+        btnGoogleMaps: "Abrir en Google Maps",
+        mapCardTitle: "Ubicación: Carrera 114 139-16",
+        mapCardSub: "Bogotá - Puerta del Sol",
+        mapCardBtn: "Ver Ruta en el Mapa",
+        footerNote: "Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!",
+        footerMap: "Ubicación",
+        stickyWhatsApp: "WhatsApp",
+        stickyDirections: "Direcciones"
+      },
+      en: {
+        topBar: "GRAND OPENING THIS MONTH • Free iPhone 13 Raffle Ticket With Every Store Visit • First 10 People Get Clothing Prizes!",
+        headerWhatsApp: "Chat on WhatsApp",
+        headerDirections: "Get Directions to Store",
+        badge: "EVERYDAY LOW PRICES • LOCAL THRIFT STORE",
+        heroTitle: "Quality Clothes, Electronics & Home Goods for Less",
+        heroSub: "Clean, inspected clothing, refurbished phones, and household essentials—new items hit the floor daily. No coupons needed, just real savings for you and your family.",
+        heroWhatsApp: "Chat on WhatsApp to Check Stock",
+        heroDirections: "Get Directions to Store",
+        paymentNote: "Open Daily • Options: Cash, Aqui Ap, PayPal • Walk-ins Welcome",
+        eventTitle: "Grand Opening Celebration & iPhone 13 Raffle!",
+        eventLi1: "Every customer in the store gets a free iPhone 13 raffle ticket — drawing mid-January.",
+        eventLi2: "Grand Opening includes a nice food & drink bar.",
+        eventLi3: "Prizes for the first 10 people through the door (clothing)!",
+        eventCta: "Ask About Grand Opening",
+        whyTitle: "Why Shop With Us",
+        whySub: "Practical value for neighbors—no gimmicks, no waiting for seasonal sales.",
+        why1Title: "Inspected & Clean",
+        why1Desc: "Clothing is washed and sorted before hitting the floor. Electronics are tested before sale—ask in-store about our basic return window.",
+        why2Title: "Real Everyday Savings",
+        why2Desc: "Affordable prices every day without needing coupons or luxury markups. Keep more money in your pocket for essentials.",
+        why3Title: "Community & Second Life",
+        why3Desc: "Buying second-hand keeps good items in local homes, supports neighbors, and gives quality clothes and gear a useful second life.",
+        dealsTitle: "This Week's Deals & Daily Updates",
+        dealsSub: "Rotating tag discounts and bundle deals—check our social pages for daily arrivals before they sell out.",
+        dealBoxTitle: "50% Off Blue Tags This Week",
+        dealBoxP1: "Look for the <strong>Blue Tag</strong> items across clothing racks for half-price savings.",
+        dealBoxP2: "<strong>Bundle Deal:</strong> 3 T-Shirts for $5 — mix and match from selected racks.",
+        dealBoxNote: "*In-store visit required. Mention our website or WhatsApp to confirm the current week's tag color.",
+        socialWa: "💬 WhatsApp Stock & Holds",
+        socialWaBtn: "Message Us",
+        socialIg: "📸 Instagram Daily Finds",
+        socialIgBtn: "Follow",
+        socialTk: "🎵 TikTok Store Tours & Deals",
+        socialTkBtn: "Watch",
+        visitTitle: "Visit Us Today",
+        visitSub: "Easy local access, clear hours, and straight answers before you arrive.",
+        infoTitle: "Store Details",
+        labelAddress: "Address:",
+        labelHours: "Opening Hours:",
+        hoursText: "Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 5:00 PM",
+        labelPayments: "Payment Methods:",
+        paymentsText: "Cash, Aqui Ap, PayPal",
+        labelWhatsApp: "WhatsApp:",
+        btnAppleMaps: "Open in Apple Maps",
+        btnGoogleMaps: "Open in Google Maps",
+        mapCardTitle: "Location: Carrera 114 139-16",
+        mapCardSub: "Bogotá - Puerta del Sol",
+        mapCardBtn: "View Route on Map",
+        footerNote: "Quality thrift finds for our neighborhood. Grand Opening: Food & Drink Bar, iPhone 13 Raffle, Prizes for first 10 people!",
+        footerMap: "Location",
+        stickyWhatsApp: "WhatsApp",
+        stickyDirections: "Directions"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+      localStorage.setItem('mp_lang', lang);
+    }
+
+    // Load saved language or default to Spanish
+    const savedLang = localStorage.getItem('mp_lang') || 'es';
+    setLanguage(savedLang);
+  </script>
 
 </body>
 </html>
