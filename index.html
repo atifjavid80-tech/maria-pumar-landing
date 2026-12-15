@@ -35,6 +35,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -44,6 +45,7 @@
       line-height: 1.55;
       text-align: center;
       padding-bottom: 80px;
+      overflow-x: hidden;
     }
 
     img {
@@ -74,7 +76,7 @@
     header {
       background-color: var(--cream);
       border-bottom: 2px solid var(--border);
-      padding: 16px 0 18px;
+      padding: 14px 0 18px;
       position: relative;
     }
 
@@ -104,27 +106,26 @@
       color: var(--white);
     }
 
+    /* FULL-WIDTH LARGE CENTERED LOGO */
     .logo-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-bottom: 10px;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-bottom: 14px;
+      padding: 0 4px;
     }
 
     .brand-logo {
-      width: 84%;
-      max-width: 310px;
+      width: 100%;
+      max-width: 1000px;
       height: auto;
       border-radius: 10px;
       border: 3px solid var(--rose-light);
       box-shadow: 0 6px 18px rgba(109, 45, 89, 0.16);
       margin: 0 auto;
-    }
-
-    @media (min-width: 768px) {
-      .brand-logo {
-        max-width: 380px;
-      }
     }
 
     .header-cta {
@@ -540,7 +541,6 @@
       margin-bottom: 9px;
     }
 
-    /* Sirf text links par color apply ho, buttons par nahi */
     .info-card p a {
       color: var(--burgundy);
       font-weight: 700;
@@ -641,7 +641,7 @@
         <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN - English</button>
       </div>
 
-      <!-- Large Centered Logo -->
+      <!-- HUGE CENTERED LOGO -->
       <div class="logo-wrap">
         <img
           src="https://raw.githubusercontent.com/atifjavid80-tech/maria-pumar-landing/refs/heads/main/LOGO.jpg"
@@ -719,7 +719,7 @@
     </div>
   </div>
 
-  <!-- NEW: Stock / Product Gallery (3 Images from Brad) -->
+  <!-- Stock / Product Gallery (3 Images from Brad) -->
   <section id="stock" style="background-color: var(--cream);">
     <div class="container">
       <h2 class="section-title" data-i18n="stockTitle">Nuestro Stock y Novedades</h2>
