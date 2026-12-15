@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maria Pumar | Thrift Store – Segunda Vida, Moda Circular y Tesoros Vintage</title>
-  <meta name="description" content="Maria Pumar: ropa revisada, celulares reacondicionados y artículos para el hogar a precios accesibles en Bogotá. ¡Gran inauguración y rifa de iPhone 13!" />
+  <meta name="description" content="Maria Pumar: ropa revisada, celulares reacondicionados y artículos para el hogar a precios accesibles en Bogotá. ¡Gran inauguración Sábado 30 de Enero y rifa de iPhone 13!" />
   <style>
     :root {
-      /* Palette extracted from storefront balloon arch & brick facade */
       --cream: #fdfaf5;
       --blush: #f5e6e8;
       --rose-light: #e8c7cc;
@@ -152,6 +151,7 @@
       cursor: pointer;
       transition: transform 0.1s ease, background-color 0.2s ease;
       text-align: center;
+      line-height: 1.2;
     }
 
     .btn:active {
@@ -160,7 +160,7 @@
 
     .btn-whatsapp {
       background-color: var(--whatsapp);
-      color: #073b1d;
+      color: #073b1d !important;
     }
 
     .btn-whatsapp:hover {
@@ -169,7 +169,7 @@
 
     .btn-directions {
       background-color: var(--burgundy);
-      color: var(--white);
+      color: var(--white) !important;
     }
 
     .btn-directions:hover {
@@ -178,7 +178,7 @@
 
     .btn-plum {
       background-color: var(--plum);
-      color: var(--white);
+      color: var(--white) !important;
     }
 
     .btn-plum:hover {
@@ -338,7 +338,7 @@
 
     .btn-event {
       background-color: var(--white);
-      color: var(--burgundy-dark);
+      color: var(--burgundy-dark) !important;
       border-color: var(--rose-light);
     }
 
@@ -361,6 +361,42 @@
       margin: 0 auto 24px;
       max-width: 680px;
       text-align: center;
+    }
+
+    /* Stock Gallery (3 Images) */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .stock-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stock-card {
+      background-color: var(--white);
+      border: 2px solid var(--rose-light);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stock-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.25s ease;
+    }
+
+    .stock-card:hover img {
+      transform: scale(1.03);
     }
 
     /* Why Us */
@@ -504,7 +540,8 @@
       margin-bottom: 9px;
     }
 
-    .info-card a {
+    /* Sirf text links par color apply ho, buttons par nahi */
+    .info-card p a {
       color: var(--burgundy);
       font-weight: 700;
       text-decoration: none;
@@ -592,7 +629,7 @@
 
   <!-- Top Announcement Bar -->
   <div class="top-bar" data-i18n="topBar">
-    GRAN INAUGURACIÓN ESTE MES • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!
+    GRAN INAUGURACIÓN: SÁBADO 30 DE ENERO • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!
   </div>
 
   <!-- Header -->
@@ -643,7 +680,7 @@
       </div>
 
       <p class="hero-note" data-i18n="paymentNote">
-        Abierto todos los días • Aceptamos: Cash, Aqui Ap, PayPal • Entrada libre
+        Abierto todos los días • Opciones: Cash, Aqui Ap, PayPal • Entrada libre
       </p>
 
       <!-- Real Store Photo -->
@@ -666,22 +703,53 @@
   <div class="event-strip">
     <div class="container event-box">
       <div>
-        <h3 data-i18n="eventTitle">¡Gran Inauguración y Rifa de iPhone 13!</h3>
+        <h3 data-i18n="eventTitle">¡Gran Inauguración — Sábado, 30 de Enero + Rifa de iPhone 13!</h3>
         <ul>
-          <li data-i18n="eventLi1">Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.</li>
-          <li data-i18n="eventLi2">La Gran Inauguración incluye una barra de comida y bebidas.</li>
-          <li data-i18n="eventLi3">¡Premios de ropa para las primeras 10 personas en entrar!</li>
+          <li data-i18n="eventLi1">Gran Inauguración: <strong>Sábado, 30 de Enero</strong>.</li>
+          <li data-i18n="eventLi2">Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.</li>
+          <li data-i18n="eventLi3">La Gran Inauguración incluye una barra de comida y bebidas.</li>
+          <li data-i18n="eventLi4">¡Premios de ropa para las primeras 10 personas en entrar!</li>
         </ul>
       </div>
       <div class="event-cta-wrap">
-        <a href="https://wa.me/573107630665?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Gran%20Inauguraci%C3%B3n%20y%20la%20rifa%20del%20iPhone%2013" class="btn btn-event" target="_blank" rel="noopener" data-i18n="eventCta">
+        <a href="https://wa.me/573107630665?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Gran%20Inauguraci%C3%B3n%20del%2030%20de%20Enero%20y%20la%20rifa%20del%20iPhone%2013" class="btn btn-event" target="_blank" rel="noopener" data-i18n="eventCta">
           Preguntar por la Gran Inauguración
         </a>
       </div>
     </div>
   </div>
 
-  <!-- (Departments section removed per client request) -->
+  <!-- NEW: Stock / Product Gallery (3 Images from Brad) -->
+  <section id="stock" style="background-color: var(--cream);">
+    <div class="container">
+      <h2 class="section-title" data-i18n="stockTitle">Nuestro Stock y Novedades</h2>
+      <p class="section-sub" data-i18n="stockSub">Fotos reales de lo que puedes encontrar hoy en tienda.</p>
+
+      <div class="stock-grid">
+        <div class="stock-card">
+          <img
+            src="https://raw.githubusercontent.com/atifjavid80-tech/maria-pumar-landing/refs/heads/main/WhatsApp%20Image%202026-12-15%20at%207.17.16%20PM%20(2).jpeg"
+            alt="Stock Maria Pumar 1"
+            loading="lazy"
+          />
+        </div>
+        <div class="stock-card">
+          <img
+            src="https://raw.githubusercontent.com/atifjavid80-tech/maria-pumar-landing/refs/heads/main/WhatsApp%20Image%202026-12-15%20at%207.17.16%20PM.jpeg"
+            alt="Stock Maria Pumar 2"
+            loading="lazy"
+          />
+        </div>
+        <div class="stock-card">
+          <img
+            src="https://raw.githubusercontent.com/atifjavid80-tech/maria-pumar-landing/refs/heads/main/WhatsApp%20Image%202026-12-15%20at%207.17.16%20PM%20(1).jpeg"
+            alt="Stock Maria Pumar 3"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 3. Why Shop With Us -->
   <section style="background-color: var(--blush);">
@@ -783,7 +851,7 @@
   <footer>
     <div class="container">
       <p><strong>Maria Pumar</strong> — Segunda Vida • Moda Circular • Tesoros Vintage</p>
-      <p data-i18n="footerNote">Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!</p>
+      <p data-i18n="footerNote">Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración Sábado 30 de Enero: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!</p>
       <p>
         <a href="https://wa.me/573107630665" target="_blank" rel="noopener">WhatsApp: +57 310 763 0665</a> •
         <a href="https://maps.apple/p/dnFs2ZScqKr1x2" target="_blank" rel="noopener" data-i18n="footerMap">Ubicación</a>
@@ -804,7 +872,7 @@
   <script>
     const translations = {
       es: {
-        topBar: "GRAN INAUGURACIÓN ESTE MES • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!",
+        topBar: "GRAN INAUGURACIÓN: SÁBADO 30 DE ENERO • Boleto gratis para la rifa del iPhone 13 con cada visita • ¡Premios de ropa para las primeras 10 personas!",
         headerWhatsApp: "Chatear por WhatsApp",
         headerDirections: "Cómo llegar a la tienda",
         badge: "PRECIOS BAJOS TODOS LOS DÍAS • TIENDA LOCAL",
@@ -812,11 +880,14 @@
         heroSub: "Ropa limpia y revisada, celulares reacondicionados y esenciales para el hogar—nuevos artículos llegan todos los días. Sin cupones, solo ahorros reales para ti y tu familia.",
         heroWhatsApp: "Chatear por WhatsApp para consultar stock",
         heroDirections: "Cómo llegar a la tienda",
-        paymentNote: "Abierto todos los días • Aceptamos: Cash, Aqui Ap, PayPal • Entrada libre",
-        eventTitle: "¡Gran Inauguración y Rifa de iPhone 13!",
-        eventLi1: "Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.",
-        eventLi2: "La Gran Inauguración incluye una barra de comida y bebidas.",
-        eventLi3: "¡Premios de ropa para las primeras 10 personas en entrar!",
+        paymentNote: "Abierto todos los días • Opciones: Cash, Aqui Ap, PayPal • Entrada libre",
+        stockTitle: "Nuestro Stock y Novedades",
+        stockSub: "Fotos reales de lo que puedes encontrar hoy en tienda.",
+        eventTitle: "¡Gran Inauguración — Sábado, 30 de Enero + Rifa de iPhone 13!",
+        eventLi1: "Gran Inauguración: <strong>Sábado, 30 de Enero</strong>.",
+        eventLi2: "Cada cliente en la tienda recibe un boleto gratis para la rifa del iPhone 13 — sorteo a mediados de enero.",
+        eventLi3: "La Gran Inauguración incluye una barra de comida y bebidas.",
+        eventLi4: "¡Premios de ropa para las primeras 10 personas en entrar!",
         eventCta: "Preguntar por la Gran Inauguración",
         whyTitle: "¿Por qué comprar con nosotros?",
         whySub: "Valor práctico para nuestros vecinos—sin trucos ni esperas de rebajas de temporada.",
@@ -852,13 +923,13 @@
         mapCardTitle: "Ubicación: Carrera 114 139-16",
         mapCardSub: "Bogotá - Puerta del Sol",
         mapCardBtn: "Ver Ruta en el Mapa",
-        footerNote: "Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!",
+        footerNote: "Hallazgos de calidad para nuestro barrio. ¡Gran Inauguración Sábado 30 de Enero: Barra de comida y bebida, Rifa de iPhone 13 y premios para las primeras 10 personas!",
         footerMap: "Ubicación",
         stickyWhatsApp: "WhatsApp",
         stickyDirections: "Direcciones"
       },
       en: {
-        topBar: "GRAND OPENING THIS MONTH • Free iPhone 13 Raffle Ticket With Every Store Visit • First 10 People Get Clothing Prizes!",
+        topBar: "GRAND OPENING: SATURDAY, JANUARY 30TH • Free iPhone 13 Raffle Ticket With Every Store Visit • First 10 People Get Clothing Prizes!",
         headerWhatsApp: "Chat on WhatsApp",
         headerDirections: "Get Directions to Store",
         badge: "EVERYDAY LOW PRICES • LOCAL THRIFT STORE",
@@ -867,10 +938,13 @@
         heroWhatsApp: "Chat on WhatsApp to Check Stock",
         heroDirections: "Get Directions to Store",
         paymentNote: "Open Daily • Options: Cash, Aqui Ap, PayPal • Walk-ins Welcome",
-        eventTitle: "Grand Opening Celebration & iPhone 13 Raffle!",
-        eventLi1: "Every customer in the store gets a free iPhone 13 raffle ticket — drawing mid-January.",
-        eventLi2: "Grand Opening includes a nice food & drink bar.",
-        eventLi3: "Prizes for the first 10 people through the door (clothing)!",
+        stockTitle: "Our Stock & New Arrivals",
+        stockSub: "Real photos of what you can find in-store today.",
+        eventTitle: "Grand Opening — Saturday, January 30th + iPhone 13 Raffle!",
+        eventLi1: "Grand Opening: <strong>Saturday, January 30th</strong>.",
+        eventLi2: "Every customer in the store gets a free iPhone 13 raffle ticket — drawing mid-January.",
+        eventLi3: "Grand Opening includes a nice food & drink bar.",
+        eventLi4: "Prizes for the first 10 people through the door (clothing)!",
         eventCta: "Ask About Grand Opening",
         whyTitle: "Why Shop With Us",
         whySub: "Practical value for neighbors—no gimmicks, no waiting for seasonal sales.",
@@ -906,7 +980,7 @@
         mapCardTitle: "Location: Carrera 114 139-16",
         mapCardSub: "Bogotá - Puerta del Sol",
         mapCardBtn: "View Route on Map",
-        footerNote: "Quality thrift finds for our neighborhood. Grand Opening: Food & Drink Bar, iPhone 13 Raffle, Prizes for first 10 people!",
+        footerNote: "Quality thrift finds for our neighborhood. Grand Opening Saturday, January 30th: Food & Drink Bar, iPhone 13 Raffle, Prizes for first 10 people!",
         footerMap: "Location",
         stickyWhatsApp: "WhatsApp",
         stickyDirections: "Directions"
