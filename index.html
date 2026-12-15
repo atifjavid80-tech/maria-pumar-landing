@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria Pumar | Thrift Store – Quality Clothes, Tech & Home Goods for Less</title>
+  <meta name="description" content="Maria Pumar thrift store: inspected clothing, refurbished phones, kids & home essentials at everyday low prices. Join our iPhone 13 raffle and visit our Grand Opening!" />
+  <style>
+    :root {
+      --cream: #fbf8f1;
+      --cream-dark: #f1eadc;
+      --red: #8f2d24;
+      --red-dark: #6e1f18;
+      --green: #2f5233;
+      --green-light: #e6efe6;
+      --text: #222222;
+      --muted: #555555;
+      --white: #ffffff;
+      --border: #d8cfc0;
+      --radius: 10px;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 76px; /* space for mobile sticky bar */
+    }
+
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* --- Sticky Top Alert --- */
+    .top-bar {
+      background-color: var(--green);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-weight: 600;
+    }
+
+    /* --- Header --- */
+    header {
+      background-color: var(--cream);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-sign {
+      background: #fffdf8;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      padding: 8px 16px;
+      text-align: center;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+
+    .brand-sign h1 {
+      color: var(--red);
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-sign span {
+      display: block;
+      color: var(--green);
+      font-size: 0.65rem;
+      letter-spacing: 0.8px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .header-cta {
+      display: none;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .header-cta {
+        display: flex;
+      }
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.2s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #073b1d;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebe5a;
+    }
+
+    .btn-directions {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-directions:hover {
+      background-color: var(--red-dark);
+    }
+
+    .btn-green {
+      background-color: var(--green);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* --- Hero --- */
+    .hero {
+      background: linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
+      padding: 28px 0 32px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--green-light);
+      color: var(--green);
+      border: 1px solid var(--green);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--red-dark);
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .hero h2 {
+        font-size: 2.6rem;
+      }
+    }
+
+    .hero p.sub {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 480px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .hero-note {
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .hero-visual {
+      background-color: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .visual-placeholder {
+      background: repeating-linear-gradient(
+        45deg,
+        #efe8da,
+        #efe8da 12px,
+        #e5dcc9 12px,
+        #e5dcc9 24px
+      );
+      border: 2px dashed var(--green);
+      border-radius: 8px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .visual-placeholder small {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* --- Raffle / Grand Opening Callout --- */
+    .event-strip {
+      background-color: var(--red);
+      color: var(--white);
+      padding: 20px 0;
+    }
+
+    .event-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    @media (min-width: 768px) {
+      .event-box {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .event-box h3 {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .event-box ul {
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .event-box li {
+      margin-bottom: 4px;
+    }
+
+    .event-box li::before {
+      content: "★ ";
+      color: #ffd166;
+    }
+
+    .event-cta-wrap {
+      text-align: left;
+    }
+
+    @media (min-width: 768px) {
+      .event-cta-wrap {
+        text-align: right;
+      }
+    }
+
+    /* --- Sections --- */
+    section {
+      padding: 34px 0;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    /* --- Departments Grid --- */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .dept-card {
+      background-color: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: border-color 0.2s;
+    }
+
+    .dept-card:hover {
+      border-color: var(--red);
+    }
+
+    .dept-card h3 {
+      font-size: 1.1rem;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .dept-card p {
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .price-tag {
+      display: inline-block;
+      background-color: var(--cream-dark);
+      color: var(--red-dark);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    /* --- Fresh Arrivals Banner --- */
+    .fresh-bar {
+      margin-top: 18px;
+      background-color: var(--green-light);
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* --- Why Us --- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .why-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .why-card {
+      background-color: var(--white);
+      border-left: 5px solid var(--red);
+      border-radius: 6px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      font-family: Arial, sans-serif;
+    }
+
+    .why-card h3 {
+      font-family: Georgia, serif;
+      color: var(--red-dark);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* --- Deals & Social --- */
+    .deals-wrap {
+      background-color: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .deals-wrap {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+    }
+
+    .deal-box {
+      background-color: var(--cream);
+      border: 2px dashed var(--red);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    .deal-box h3 {
+      font-family: Georgia, serif;
+      color: var(--red);
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .deal-box p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: Arial, sans-serif;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background-color: var(--cream);
+      color: var(--text);
+    }
+
+    .social-btn strong {
+      color: var(--red-dark);
+    }
+
+    /* --- Store Info & Map --- */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .visit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-card {
+      background-color: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 0.93rem;
+    }
+
+    .info-card h3 {
+      font-family: Georgia, serif;
+      color: var(--green);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      margin-bottom: 8px;
+    }
+
+    .map-placeholder {
+      background-color: var(--cream-dark);
+      border: 2px dashed var(--green);
+      border-radius: var(--radius);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: var(--green);
+      color: var(--white);
+      padding: 24px 0;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: #ffd166;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* --- Mobile Sticky Bottom CTA --- */
+    .mobile-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--white);
+      border-top: 2px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      z-index: 999;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky {
+        display: none;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    GRAND OPENING THIS MONTH • Free iPhone 13 Raffle Ticket With Every Store Visit • First 10 People Get Clothing Prizes!
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand-sign">
+        <h1>Maria Pumar</h1>
+        <span>SEGUNDA VIDA • MODA CIRCULAR • TESOROS VINTAGE</span>
+      </div>
+      <div class="header-cta">
+        <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20do%20you%20have%20this%20item%20in%20stock%3F" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          Chat on WhatsApp
+        </a>
+        <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
+          Get Directions
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Above the Fold / Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">EVERYDAY LOW PRICES • LOCAL THRIFT STORE</span>
+        <h2>Quality Clothes, Electronics & Home Goods for Less</h2>
+        <p class="sub">
+          Clean, inspected clothing, refurbished phones, and household essentials—new items hit the floor daily. No coupons needed, just real savings for you and your family.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20I%20want%20to%20check%20an%20item%20or%20hold%20it%20for%20pickup" class="btn btn-whatsapp" target="_blank" rel="noopener">
+            Chat on WhatsApp to Check Stock
+          </a>
+          <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
+            Get Directions to Store
+          </a>
+        </div>
+        <p class="hero-note">
+          Open Daily • Cash, Card & Digital Wallet Accepted • Walk-ins Welcome
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Replace this placeholder with a real photo of clean racks/displays -->
+        <div class="visual-placeholder">
+          📸 Real Store Photo Here
+          <small>Bright, organized racks, clean shoes & tested electronics — no luxury stock photos</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grand Opening + iPhone 13 Raffle Strip (Client's new plan) -->
+  <div class="event-strip">
+    <div class="container event-box">
+      <div>
+        <h3>Grand Opening Celebration & iPhone 13 Raffle!</h3>
+        <ul>
+          <li>Every customer in the store gets a free <strong>iPhone 13 raffle ticket</strong> — drawing mid-January.</li>
+          <li>Grand Opening includes a <strong>nice food & drink bar</strong>.</li>
+          <li>Prizes for the <strong>first 10 people through the door</strong> (clothing)!</li>
+        </ul>
+      </div>
+      <div class="event-cta-wrap">
+        <a href="https://wa.me/10000000000?text=Hi%2C%20tell%20me%20more%20about%20the%20Grand%20Opening%20and%20iPhone%2013%20raffle" class="btn btn-green" target="_blank" rel="noopener" style="background:#fff;color:#6e1f18;">
+          Ask About Grand Opening
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Shop by Department -->
+  <section id="departments">
+    <div class="container">
+      <h2 class="section-title">Shop by Department</h2>
+      <p class="section-sub">Tap-friendly categories with clear starting prices—know what fits your budget before you walk in.</p>
+
+      <div class="dept-grid">
+        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20men%27s%20and%20women%27s%20clothing%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Men's & Women's Wear</h3>
+            <p>Clean shirts, jeans, jackets, dresses & shoes.</p>
+          </div>
+          <span class="price-tag">From $2</span>
+        </a>
+
+        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20refurbished%20phones%20and%20tech%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Refurbished Phones & Tech</h3>
+            <p>Tested phones, chargers, speakers & accessories.</p>
+          </div>
+          <span class="price-tag">From $15</span>
+        </a>
+
+        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20kids%20and%20family%20items%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Kids & Family</h3>
+            <p>Children's clothes, shoes, toys & baby basics.</p>
+          </div>
+          <span class="price-tag">From $1</span>
+        </a>
+
+        <a href="https://wa.me/10000000000?text=Hi%2C%20what%20home%20and%20kitchen%20items%20do%20you%20have%3F" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Home & Kitchen</h3>
+            <p>Cookware, dishes, bedding, decor & small appliances.</p>
+          </div>
+          <span class="price-tag">From $3</span>
+        </a>
+
+        <a href="https://wa.me/10000000000?text=Hi%2C%20do%20you%20have%20vintage%20treasures%20today%3F" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Vintage Treasures</h3>
+            <p>Unique second-life finds & circular fashion picks.</p>
+          </div>
+          <span class="price-tag">From $5</span>
+        </a>
+
+        <a href="https://wa.me/10000000000?text=Hi%2C%20I%20want%20to%20check%20today%27s%20new%20arrivals" class="dept-card" target="_blank" rel="noopener">
+          <div>
+            <h3>Daily New Arrivals</h3>
+            <p>Fresh donations & sorted stock added daily.</p>
+          </div>
+          <span class="price-tag">Budget Deals</span>
+        </a>
+      </div>
+
+      <div class="fresh-bar">
+        <span>🔥 Fresh Stock Alert: New items added every Tuesday & Friday — plus daily social updates!</span>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" style="color:var(--green);">See Today's Posts →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Why Shop With Us -->
+  <section style="background-color: var(--cream-dark);">
+    <div class="container">
+      <h2 class="section-title">Why Shop With Us</h2>
+      <p class="section-sub">Practical value for neighbors—no gimmicks, no waiting for seasonal sales.</p>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Inspected & Clean</h3>
+          <p>Clothing is washed and sorted before hitting the floor. Electronics are tested before sale—ask in-store about our basic return window.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Real Everyday Savings</h3>
+          <p>Affordable prices every day without needing coupons or luxury markups. Keep more money in your pocket for essentials.</p>
+        </div>
+
+        <div class="why-card">
+          <h3>Community & Second Life</h3>
+          <p>Buying second-hand keeps good items in local homes, supports neighbors, and gives quality clothes and gear a useful second life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Deal of the Week + Social Links -->
+  <section id="deals">
+    <div class="container">
+      <h2 class="section-title">This Week's Deals & Daily Updates</h2>
+      <p class="section-sub">Rotating tag discounts and bundle deals—check our social pages for daily arrivals before they sell out.</p>
+
+      <div class="deals-wrap">
+        <div class="deal-box">
+          <h3>50% Off Blue Tags This Week</h3>
+          <p>Look for the <strong>Blue Tag</strong> items across clothing racks for half-price savings.</p>
+          <p><strong>Bundle Deal:</strong> 3 T-Shirts for $5 — mix and match from selected racks.</p>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0;">
+            *In-store visit required. Mention our website or WhatsApp to confirm the current week's tag color.
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a href="https://wa.me/10000000000" class="social-btn" target="_blank" rel="noopener">
+            <span>💬 WhatsApp Stock & Holds</span>
+            <strong>Message Us</strong>
+          </a>
+          <a href="https://instagram.com/" class="social-btn" target="_blank" rel="noopener">
+            <span>📸 Instagram Daily Finds</span>
+            <strong>Follow</strong>
+          </a>
+          <a href="https://tiktok.com/" class="social-btn" target="_blank" rel="noopener">
+            <span>🎵 TikTok Store Tours & Deals</span>
+            <strong>Watch</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Store Info, Map & Hours -->
+  <section id="visit" style="background-color: var(--cream-dark);">
+    <div class="container">
+      <h2 class="section-title">Visit Us Today</h2>
+      <p class="section-sub">Easy local access, clear hours, and straight answers before you arrive.</p>
+
+      <div class="visit-grid">
+        <div class="info-card">
+          <h3>Store Details</h3>
+          <p><strong>Address:</strong> [Add Exact Street Address], [Neighborhood/City]</p>
+          <p><strong>Nearby Landmarks / Transit:</strong> [Add Bus Stop / Metro / Parking Info]</p>
+          <p><strong>Opening Hours:</strong><br>
+            Monday – Saturday: 9:00 AM – 7:00 PM<br>
+            Sunday: 10:00 AM – 5:00 PM
+          </p>
+          <p><strong>Payment Methods:</strong> Cash, Debit/Credit Cards, Digital Wallets / Transfers</p>
+          <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/10000000000" target="_blank" rel="noopener">+1 000 000 0000</a></p>
+          <div style="margin-top:14px;">
+            <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener" style="width:100%;">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          🗺️ Embedded Google Map Here
+          <small style="font-weight:400;color:var(--muted);margin-top:6px;">
+            Replace with Google Maps &lt;iframe&gt; for your exact store location
+          </small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Maria Pumar</strong> — Segunda Vida • Moda Circular • Tesoros Vintage</p>
+      <p>Quality thrift finds for our neighborhood. Grand Opening: Food & Drink Bar, iPhone 13 Raffle, Prizes for first 10 people!</p>
+      <p>
+        <a href="https://wa.me/10000000000" target="_blank" rel="noopener">WhatsApp</a> •
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> •
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-sticky">
+    <a href="https://wa.me/10000000000?text=Hi%20Maria%20Pumar%2C%20do%20you%20have%20this%20in%20stock%3F" class="btn btn-whatsapp" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+    <a href="https://maps.google.com/?q=Maria+Pumar+Thrift+Store" class="btn btn-directions" target="_blank" rel="noopener">
+      Directions
+    </a>
+  </div>
+
+</body>
+</html>
