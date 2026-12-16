@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Outer cream background -->
+  <rect width="64" height="64" rx="12" fill="#fdfaf5"/>
+  
+  <!-- Green decorative border (matching Maria Pumar sign) -->
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#2f5233" stroke-width="3"/>
+  <rect x="8" y="8" width="48" height="48" rx="5" fill="none" stroke="#2f5233" stroke-width="1"/>
+  
+  <!-- Corner dots -->
+  <circle cx="10" cy="10" r="1.5" fill="#2f5233"/>
+  <circle cx="54" cy="10" r="1.5" fill="#2f5233"/>
+  <circle cx="10" cy="54" r="1.5" fill="#2f5233"/>
+  <circle cx="54" cy="54" r="1.5" fill="#2f5233"/>
+  
+  <!-- MP Monogram in Burgundy Serif -->
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="bold" fill="#8f2d3f">MP</text>
+  
+  <!-- Small vintage subtitle line -->
+  <line x1="18" y1="46" x2="46" y2="46" stroke="#2f5233" stroke-width="1.5"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" font-weight="bold" fill="#2f5233" letter-spacing="0.5">VINTAGE</text>
+</svg>
